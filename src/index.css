@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=DM+Sans:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #1A3A52;
+  --color-secondary: #2C5F7C;
+  --color-accent: #D4AF37;
+  --color-background: #FDFBF7;
+  --color-surface: #F5F1E8;
+  --color-text: #1F1F1F;
+  --color-text-muted: #6B6B6B;
+  --color-border: #E8E3D6;
+  --color-success: #2D7A4F;
+}
+
+@layer base {
+  * {
+    @apply border-Border;
+  }
+  
+  body {
+    @apply font-body text-Text antialiased;
+    font-feature-settings: 'kern' 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  /* Fade up animation for scroll reveals */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  [data-reveal].animate-fade-up {
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+
+  @keyframes fadeUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Floating animation for hero images */
+  .floating-animation {
+    animation: floating 4s ease-in-out infinite;
+  }
+
+  .floating-animation-delayed {
+    animation: floating 4s ease-in-out infinite;
+    animation-delay: 0.5s;
+  }
+
+  @keyframes floating {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-background);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-accent);
+    border-radius: 5px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
+  }
+}
